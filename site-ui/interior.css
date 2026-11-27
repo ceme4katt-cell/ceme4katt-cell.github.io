@@ -434,7 +434,7 @@ body.library-page {
   justify-self: start; color: #fff1bd; background: #122f28ad; border: 1px solid #eddb9b97;
   border-radius: 3px 3px 10px 3px; padding: 6px 12px; font-weight: 650;
 }
-.format-list small::after { content: " ↗"; }
+.format-list small::after { content: ""; }
 .format-list a:hover small { color: #193633; background: #f5d995; }
 .library-page .program-page .program-formats .text-link {
   display: inline-flex; color: #fff8e6; background: #173a32; padding: 8px 12px;
@@ -446,7 +446,7 @@ body.library-page {
 .library-page .program-next .card { background: #153a32dc; border-color: #e5d9b079; }
 .library-page .program-next .card :is(a,h3) { color: #fff9e8; }
 .library-page .program-next .card a { display: inline-flex; align-items: center; min-height: 42px; text-decoration: none; }
-.program-next .card a::after { content: "↗"; margin-left: 9px; color: #f4d38e; font-size: .9rem; }
+.program-next .card a::after { content: ""; margin-left: 0; }
 .library-page .program-next .card p { color: #e9e6d7; }
 .library-page[data-surface="programs"] .portal-footer { background: #142e2be8; color: #fff8e5; border-color: #fff8da36; }
 .library-page[data-surface="programs"] .portal-footer p { color: #e8e2cc; }

@@ -69,7 +69,7 @@ body.library-page {
 .passage-links :is(a:hover,a:focus-visible) .action-end { transform: translate(3px,-2px); }
 .passage-links[inert] a { pointer-events: none; }
 
-.home-page .action { min-height: 55px; padding: 0 4px 0 17px; gap: 12px; border: 1px solid #f5d486; border-radius: 3px 3px 14px 3px; }
+.home-page .action { min-height: 55px; padding: 0 18px; gap: 12px; border: 1px solid #f5d486; border-radius: 3px 3px 14px 3px; }
 .home-page .action .action-end { color: #3c4f40; }
 .home-page .action:hover { background: #ffe3a3; color: #172c2c; }
 .home-page .top { border: 0; transition: none; gap: 8px; }
@@ -123,13 +123,9 @@ body.library-page {
 .home-page .paths h2 { max-width: none; font-size: clamp(34px, 3.5vw, 62px); }
 .home-page .paths .grid { grid-template-columns: minmax(0, 1fr); border: 0; margin-top: 15px; }
 .home-page .paths .grid a {
-  min-height: 58px; padding: 9px 37px 10px 0; border: 0; border-top: 1px solid #bcc6b9;
+  min-height: 58px; padding: 9px 12px 10px 0; border: 0; border-top: 1px solid #bcc6b9;
 }
 .home-page .paths .grid a:hover { background: #e6ecdf; }
-.home-page .paths .grid a::after {
-  content: "↗"; position: absolute; right: 6px; top: 50%;
-  transform: translateY(-50%); color: #395d52; font: 1.1rem/1 "Segoe UI", Arial, sans-serif;
-}
 .home-page .paths .grid a:hover strong { text-decoration: none; }
 .home-page .paths .grid small { max-width: none; }
 .stage-contact, .stage-plan {
@@ -307,7 +303,7 @@ a.site-button { color: white; }
   .passage-line .action-end { width: 23px; min-height: 39px; }
   .home-page .hero-program-link { display: none; }
   .home-page .introduction { margin-bottom: 108px; }
-  .home-page .hero-actions .action { min-height: 44px; padding: 0 4px 0 11px; gap: 6px; font-size: .84rem; }
+  .home-page .hero-actions .action { min-height: 44px; padding: 0 14px; gap: 6px; font-size: .84rem; }
   .home-page .hero-actions .action-end { width: 26px; min-height: 28px; font-size: 1rem; }
   .home-page .hero-actions { gap: 8px; }
   .home-page .paths { padding: 17px 14px; }

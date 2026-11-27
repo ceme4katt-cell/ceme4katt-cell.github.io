@@ -116,7 +116,7 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-top: 29px; border-top: 1px solid #9fb0a7;
     }
-    .grid a { position: relative; min-height: 118px; padding: 16px 30px 15px 0; }
+    .grid a { position: relative; min-height: 118px; padding: 16px 12px 15px 0; }
     .grid a:hover strong { text-decoration: underline; text-underline-offset: .23em; }
     .grid a:nth-child(even) { padding-left: 19px; border-left: 1px solid #c5cbc0; }
     .grid a:nth-child(n+3) { border-top: 1px solid #c5cbc0; }
