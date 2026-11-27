@@ -140,7 +140,7 @@ body.library-page {
 .prose h2:first-child { margin-top: 0; }
 .prose :is(ol,ul) { padding-left: 1.45em; }
 .prose li + li { margin-top: 8px; }
-.prose .steps { list-style: none; margin-bottom: 25px; padding-left: 0; counter-reset: route-step; }
+.steps { list-style: none; margin-bottom: 25px; padding-left: 0; counter-reset: route-step; }
 .steps > li { border-top: 1px solid var(--line); padding: 16px 0 16px 43px; position: relative; counter-increment: route-step; }
 .steps > li::before { content: counter(route-step); position: absolute; left: 0; top: 13px; color: #72562e; font: 1.6rem var(--serif); }
 .steps > li h3 { margin: 0 0 5px; }

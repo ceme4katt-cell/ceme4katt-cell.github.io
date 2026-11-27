@@ -109,7 +109,7 @@ function programCard(program, state, withinInstitution = false) {
   const meta = [labels[program.level], labels[program.language] ?? "Язык уточняется", program.year ? "Набор " + program.year : "Год уточняется"];
   const sourceLinks = program.sources.map((url, index) =>
     '<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' +
-    (index === 0 ? "Официальная программа и правила" : "Дополнительный источник " + index) + " ↗</a>").join("");
+    (index === 0 ? "Официальная программа и правила" : "Дополнительный источник " + index) + "</a>").join("");
   const career = program.career ? paragraph("Возможный старт", program.career[0]) + paragraph("Куда можно вырасти", program.career[1]) : "";
   return '<details class="guide-result"><summary><span class="guide-result-copy"><span class="guide-meta">' + escape(meta.join(" · ")) +
     '</span><strong>' + escape(program.title) + '</strong>' +
@@ -143,7 +143,7 @@ function institutionCard(institute, programs) {
   const languages = [...new Set(programs.map(program => labels[program.language]).filter(Boolean))].join(", ");
   const places = [...new Set([institute.city, ...programs.map(program => program.city)].map(cityName))].join(", ");
   const type = institute.type === "college" ? "Колледж" : "Вуз";
-  const link = (url, label) => url ? '<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + label + " ↗</a>" : "";
+  const link = (url, label) => url ? '<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>" : "";
   const evidence = link(institute.admissions, "Международный приём") + link(institute.source, "Официальное подтверждение");
   const description = programs.length ? [languages, "Карточек программ: " + programs.length].filter(Boolean).join(" · ") :
     "Подтверждён международный приём";
