@@ -11,6 +11,11 @@
   const pad = document.getElementById("signature-pad");
   const ctx = pad.getContext("2d");
   let drawing = false, signed = false;
+  // Защита от «автоматических» подписей: считаем штрихи, точки и длительность.
+  let sigStats = { strokes: 0, points: 0, start: 0, end: 0 };
+  const resetSigStats = () => { sigStats = { strokes: 0, points: 0, start: 0, end: 0 }; };
+  const signatureLooksHuman = () =>
+    sigStats.strokes >= 1 && sigStats.points >= 15 && sigStats.end - sigStats.start >= 300;
   const scalePad = () => {
     const ratio = Math.max(1, Math.floor(window.devicePixelRatio || 1));
     const rect = pad.getBoundingClientRect();
@@ -31,8 +36,17 @@
     const p = e.touches ? e.touches[0] : e;
     return [(p.clientX - r.left) * scaleX, (p.clientY - r.top) * scaleY];
   };
-  const start = e => { drawing = true; signed = true; pad.classList.remove("is-empty"); ctx.beginPath(); ctx.moveTo(...pos(e)); e.preventDefault(); };
-  const move = e => { if (!drawing) return; ctx.lineTo(...pos(e)); ctx.stroke(); e.preventDefault(); };
+  const start = e => {
+    drawing = true; signed = true;
+    if (sigStats.strokes === 0) sigStats.start = performance.now();
+    sigStats.strokes++; sigStats.end = performance.now();
+    pad.classList.remove("is-empty"); ctx.beginPath(); ctx.moveTo(...pos(e)); e.preventDefault();
+  };
+  const move = e => {
+    if (!drawing) return;
+    sigStats.points++; sigStats.end = performance.now();
+    ctx.lineTo(...pos(e)); ctx.stroke(); e.preventDefault();
+  };
   const stop = () => { drawing = false; };
   pad.addEventListener("pointerdown", start);
   pad.addEventListener("pointermove", move);
@@ -40,6 +54,7 @@
   document.getElementById("signature-clear").addEventListener("click", () => {
     ctx.clearRect(0, 0, pad.width, pad.height);
     signed = false;
+    resetSigStats();
   });
   const signaturePng = () => {
     // Обрезаем пустые поля и уменьшаем до разумного размера для вставки в документ.
@@ -69,9 +84,118 @@
 
   /* ---------- Данные формы ---------- */
   const abiturientBlock = document.getElementById("abiturient-block");
+  // Поля блока абитуриента включаем/выключаем вместе с блоком: иначе required
+  // скрытых полей мешает отправке, а пустые видимые — проходят валидацию.
+  const AB_REQUIRED = ["ab_name", "ab_birth", "ab_doc_type", "ab_doc_number"];
+  const setAbiturientVisible = visible => {
+    abiturientBlock.hidden = !visible;
+    for (const el of abiturientBlock.querySelectorAll("input, select")) {
+      el.disabled = !visible;
+      if (AB_REQUIRED.includes(el.name)) {
+        if (visible) el.setAttribute("required", "");
+        else el.removeAttribute("required");
+      }
+    }
+  };
   form.elements.role.addEventListener("change", () => {
-    abiturientBlock.hidden = form.elements.role.value === "self";
+    setAbiturientVisible(form.elements.role.value !== "self");
   });
+  setAbiturientVisible(false);
+
+  // Подписанту — не младше 18 лет.
+  {
+    const adult = new Date();
+    adult.setFullYear(adult.getFullYear() - 18);
+    form.elements.signer_birth.max = adult.toISOString().slice(0, 10);
+  }
+
+  /* ---------- Автоподсказки (города и регионы РФ) ---------- */
+  const RF_CITIES = ["Абакан","Анадырь","Архангельск","Астрахань","Барнаул","Белгород","Биробиджан","Благовещенск","Брянск","Великий Новгород","Владивосток","Владикавказ","Владимир","Волгоград","Вологда","Воронеж","Горно-Алтайск","Грозный","Екатеринбург","Иваново","Ижевск","Иркутск","Йошкар-Ола","Казань","Калининград","Калуга","Кемерово","Киров","Кострома","Краснодар","Красноярск","Курган","Курск","Кызыл","Липецк","Магадан","Магас","Майкоп","Махачкала","Москва","Мурманск","Нальчик","Нарьян-Мар","Нижний Новгород","Новосибирск","Омск","Орёл","Оренбург","Пенза","Пермь","Петрозаводск","Петропавловск-Камчатский","Псков","Ростов-на-Дону","Рязань","Салехард","Самара","Санкт-Петербург","Саранск","Саратов","Симферополь","Смоленск","Ставрополь","Сыктывкар","Тамбов","Тверь","Томск","Тула","Тюмень","Улан-Удэ","Ульяновск","Уфа","Хабаровск","Ханты-Мансийск","Чебоксары","Челябинск","Черкесск","Чита","Элиста","Южно-Сахалинск","Якутск","Ярославль","Артём","Балашиха","Батайск","Брянск","Владивосток","Волжский","Вологда","Железнодорожный","Ивантеевка","Калининград","Кемерово","Коломна","Комсомольск-на-Амуре","Королёв","Красногорск","Люберцы","Мытищи","Набережные Челны","Нижневартовск","Нижнекамск","Новокузнецк","Новокуйбышевск","Новочеркасск","Норильск","Одинцово","Орехово-Зуево","Подольск","Прокопьевск","Пятигорск","Рубцовск","Рыбинск","Северодвинск","Сочи","Сургут","Сызрань","Таганрог","Тольятти","Уссурийск","Химки","Шахты","Энгельс","Якутск"];
+  const RF_REGIONS = ["Алтайский край","Амурская обл.","Архангельская обл.","Астраханская обл.","Белгородская обл.","Брянская обл.","Владимирская обл.","Волгоградская обл.","Вологодская обл.","Воронежская обл.","г. Москва","г. Санкт-Петербург","г. Севастополь","Еврейская авт. обл.","Забайкальский край","Ивановская обл.","Иркутская обл.","Кабардино-Балкарская Респ.","Калининградская обл.","Калужская обл.","Камчатский край","Карачаево-Черкесская Респ.","Кемеровская обл.","Кировская обл.","Костромская обл.","Краснодарский край","Красноярский край","Курганская обл.","Курская обл.","Ленинградская обл.","Липецкая обл.","Магаданская обл.","Московская обл.","Мурманская обл.","Ненецкий авт. округ","Нижегородская обл.","Новгородская обл.","Новосибирская обл.","Омская обл.","Оренбургская обл.","Орловская обл.","Пензенская обл.","Пермский край","Приморский край","Псковская обл.","Республика Адыгея","Республика Алтай","Республика Башкортостан","Республика Бурятия","Республика Дагестан","Республика Ингушетия","Республика Калмыкия","Республика Карелия","Республика Коми","Республика Крым","Республика Марий Эл","Республика Мордовия","Республика Саха (Якутия)","Республика Северная Осетия — Алания","Республика Татарстан","Республика Тыва","Республика Хакасия","Ростовская обл.","Рязанская обл.","Самарская обл.","Саратовская обл.","Сахалинская обл.","Свердловская обл.","Смоленская обл.","Ставропольский край","Тамбовская обл.","Тверская обл.","Томская обл.","Тульская обл.","Тюменская обл.","Удмуртская Респ.","Ульяновская обл.","Хабаровский край","Ханты-Мансийский авт. округ — Югра","Челябинская обл.","Чеченская Респ.","Чувашская Респ.","Чукотский авт. округ","Ямало-Ненецкий авт. округ","Ярославская обл."];
+
+  const attachSuggest = (input, items) => {
+    if (!input) return;
+    const wrap = document.createElement("div");
+    wrap.className = "suggest-wrap";
+    input.parentNode.insertBefore(wrap, input);
+    wrap.append(input);
+    const list = document.createElement("ul");
+    list.className = "suggest-list";
+    list.hidden = true;
+    wrap.append(list);
+    let active = -1;
+    const norm = s => s.toLowerCase().replace(/ё/g, "е");
+    const render = () => {
+      const q = norm(input.value.trim());
+      const matches = q
+        ? [...new Set(items.filter(x => norm(x).includes(q)))].slice(0, 8)
+        : [];
+      list.innerHTML = "";
+      active = -1;
+      if (!matches.length) { list.hidden = true; return; }
+      for (const m of matches) {
+        const li = document.createElement("li");
+        li.textContent = m;
+        li.addEventListener("mousedown", e => {
+          e.preventDefault();
+          input.value = m;
+          list.hidden = true;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        list.append(li);
+      }
+      list.hidden = false;
+    };
+    input.addEventListener("input", render);
+    input.addEventListener("focus", render);
+    input.addEventListener("blur", () => { setTimeout(() => { list.hidden = true; }, 150); });
+    input.addEventListener("keydown", e => {
+      if (list.hidden) return;
+      const opts = [...list.children];
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        active = e.key === "ArrowDown"
+          ? (active + 1) % opts.length
+          : (active - 1 + opts.length) % opts.length;
+        opts.forEach((li, i) => li.classList.toggle("is-active", i === active));
+        opts[active] && opts[active].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter" && active >= 0) {
+        e.preventDefault();
+        input.value = opts[active].textContent;
+        list.hidden = true;
+      } else if (e.key === "Escape") {
+        list.hidden = true;
+      }
+    });
+  };
+  form.querySelectorAll("[data-suggest]").forEach(el => {
+    attachSuggest(el, el.dataset.suggest === "regions" ? RF_REGIONS : RF_CITIES);
+  });
+
+  /* ---------- Капча (защита от ботов) ---------- */
+  // Сервер выдаёт пример и подпись; если API недоступен (статический хостинг),
+  // пример проверяется локально в браузере.
+  let captchaState = { a: 0, b: 0, sig: "", exp: 0, local: true };
+  const captchaQuestion = document.getElementById("captcha-q");
+  const loadCaptcha = async () => {
+    try {
+      const r = await fetch("/api/challenge", { headers: { Accept: "application/json" } });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      if (!j || typeof j.a !== "number" || typeof j.b !== "number" || !j.sig || !j.exp) throw 0;
+      captchaState = { a: j.a, b: j.b, sig: j.sig, exp: j.exp, local: false };
+    } catch {
+      captchaState = {
+        a: 2 + Math.floor(Math.random() * 8),
+        b: 1 + Math.floor(Math.random() * 9),
+        sig: "", exp: 0, local: true
+      };
+    }
+    captchaQuestion.textContent = `${captchaState.a} + ${captchaState.b} =`;
+    const input = form.elements.captcha;
+    if (input) input.value = "";
+  };
+  loadCaptcha();
   if (!form.elements.doc_date.value) {
     form.elements.doc_date.value = new Date().toISOString().slice(0, 10);
   }
@@ -88,10 +212,24 @@
     return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y}`;
   };
 
+  const docLine = (type, series, number, issued) => {
+    const parts = [type || ""];
+    const sn = [series && `серия ${series}`, number && `№ ${number}`].filter(Boolean).join(" ");
+    if (sn) parts.push(sn);
+    if (issued) parts.push(issued);
+    return parts.filter(Boolean).join(", ");
+  };
+
   const collect = () => {
     const v = Object.fromEntries(new FormData(form));
     const services = [...form.querySelectorAll('input[name="svc"]:checked')].map(x => x.value);
     const self = v.role === "self";
+    const signerDoc = docLine(v.signer_doc_type, v.signer_doc_series, v.signer_doc_number, v.signer_doc_issued);
+    const addrParts = [
+      v.addr_index, v.addr_region, v.addr_city,
+      v.addr_street && (v.addr_street || "") + (v.addr_house ? `, д. ${v.addr_house}` : ""),
+      v.addr_flat && `кв. ${v.addr_flat}`
+    ].filter(Boolean);
     return {
       role: v.role,
       roleText: self ? "сам Абитуриент" : (v.role === "parent" ? "родитель" : "законный представитель"),
@@ -104,8 +242,8 @@
         birth: v.signer_birth,
         birthRu: shortDate(v.signer_birth),
         birthLong: ruDate(v.signer_birth),
-        doc: (v.signer_doc || "").trim(),
-        address: (v.signer_address || "").trim(),
+        doc: signerDoc,
+        address: addrParts.join(", "),
         phone: (v.signer_phone || "").trim(),
         email: (v.signer_email || "").trim()
       },
@@ -113,7 +251,7 @@
         name: (v.ab_name || "").trim(),
         birth: v.ab_birth,
         birthShort: shortDate(v.ab_birth),
-        doc: (v.ab_doc || "").trim()
+        doc: docLine(v.ab_doc_type, v.ab_doc_series, v.ab_doc_number, "")
       },
       abName: self ? (v.signer_name || "").trim() : (v.ab_name || "").trim(),
       abBirth: self ? shortDate(v.signer_birth) : shortDate(v.ab_birth),
@@ -343,18 +481,47 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     statusBox.classList.remove("error");
+
+    // Honeypot: заполненное роботом скрытое поле → тихий фейковый успех.
+    if (form.elements.contract_website && form.elements.contract_website.value) {
+      statusBox.textContent = "";
+      resultBox.hidden = false;
+      statusText.textContent = "Документы подписаны. Копии направлены нам и вам на почту.";
+      loadCaptcha();
+      return;
+    }
+
     if (!form.reportValidity()) { statusBox.textContent = "Проверьте выделенные поля формы."; return; }
     if (form.elements.role.value !== "self") {
       const ab = form.elements.ab_name;
       if (!ab.value.trim()) { ab.setAttribute("aria-invalid", "true"); ab.focus(); statusBox.classList.add("error"); statusBox.textContent = "Впишите данные абитуриента — подписываете не он."; return; }
       ab.removeAttribute("aria-invalid");
     }
+
+    // Капча: ответ должен совпадать с примером (на сервере — по подписи).
+    const captchaAnswer = parseInt(form.elements.captcha && form.elements.captcha.value, 10);
+    if (captchaState.local) {
+      if (captchaAnswer !== captchaState.a + captchaState.b) {
+        form.elements.captcha.focus();
+        statusBox.classList.add("error");
+        statusBox.textContent = "Неверный ответ в проверке «не робот». Попробуйте ещё раз.";
+        loadCaptcha();
+        return;
+      }
+    }
+
     const sig = signaturePng();
     if (!sig) {
       pad.classList.add("is-empty");
       pad.scrollIntoView({ block: "center", behavior: "smooth" });
       statusBox.classList.add("error");
       statusBox.textContent = "Поставьте подпись в поле «Подпись».";
+      return;
+    }
+    if (!signatureLooksHuman()) {
+      pad.classList.add("is-empty");
+      statusBox.classList.add("error");
+      statusBox.textContent = "Подпись не принята: подпишите плавно, как на бумаге, за секунду и дольше.";
       return;
     }
     const d = collect();
@@ -388,6 +555,9 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           meta,
+          captcha: captchaState.local
+            ? { answer: captchaAnswer, local: true }
+            : { answer: captchaAnswer, sig: captchaState.sig, exp: captchaState.exp },
           files: files.map(f => ({ name: f.name, kind: f.kind, data: toBase64(f.bytes) }))
         })
       });
@@ -424,5 +594,6 @@
     statusBox.textContent = "";
     resultBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
     window.SinotekaAnalytics && window.SinotekaAnalytics.reachGoal("contract_signed", { services: d.services.length });
+    loadCaptcha();
   });
 })();
