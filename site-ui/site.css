@@ -146,7 +146,7 @@ body.library-page {
   .moving .stage-plan {
     margin: 0;
     min-height: clamp(128px, 19svh, 196px); padding: clamp(18px, 2vw, 29px);
-    align-items: end; color: #fff8e8; background: #183b37ea; border: 1px solid #e3dfc4b0;
+    align-items: center; color: #fff8e8; background: #183b37ea; border: 1px solid #e3dfc4b0;
     border-radius: 4px 4px 30px 4px; box-shadow: 0 12px 28px #14372b4e;
   }
   .moving .stage-plan strong { font: 400 clamp(1.7rem, 2.9vw, 3rem)/1.1 var(--heading-face); }
