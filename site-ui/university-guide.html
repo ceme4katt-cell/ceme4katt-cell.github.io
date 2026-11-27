@@ -1,0 +1,70 @@
+<main id="main" class="portal-content university-guide">
+  <section class="page-hero guide-overlook">
+    <div class="shell">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Гид по университетам Китая</span></nav>
+      <h1>Гид по университетам Китая</h1>
+      <p class="lead">Выбери город, формат учёбы и экзамены, которые уже сданы. Сравни специальности, стоимость и стипендии по условиям конкретного набора.</p>
+      <div class="page-actions">
+        <a class="button primary" href="#guide-filters">Найти вуз или колледж <span aria-hidden="true">↓</span></a>
+        <a class="button white" href="?view=programs#guide-filters">Подобрать программу</a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="guide-filters" aria-labelledby="guide-filter-title">
+    <div class="shell">
+      <div class="guide-intro">
+        <h2 id="guide-filter-title">Что ты ищешь?</h2>
+        <p data-guide-count>Сверяем каталог с официальными источниками…</p>
+      </div>
+      <div class="guide-modes" role="group" aria-label="Раздел гида">
+        <button type="button" data-guide-mode="institutions" aria-pressed="true">Учебные заведения</button>
+        <button type="button" data-guide-mode="programs" aria-pressed="false">Программы и баллы</button>
+        <button type="button" data-guide-mode="schools" aria-pressed="false">Школы для 9–11 классов</button>
+      </div>
+      <p class="guide-scope" data-guide-scope>Выбери город, чтобы найти вузы и колледжи с международным приёмом. В карточках есть ссылки на первоисточники.</p>
+      <form class="guide-form" data-guide-form>
+        <div class="guide-fields">
+          <div><label for="guide-city">Город или округ</label><select id="guide-city" name="city"><option value="">Все города и округа</option></select></div>
+          <div class="guide-fields-search"><label for="guide-query">Название или специальность</label><input type="search" id="guide-query" name="query" placeholder="Например, NUAA или машиностроение"></div>
+          <div data-guide-panel="institutions"><label for="guide-institution-type">Тип заведения</label><select id="guide-institution-type" name="institutionType">
+            <option value="">Все заведения</option><option value="university">Вузы</option><option value="college">Колледжи</option>
+          </select></div>
+          <div data-guide-panel="programs" hidden><label for="guide-level">Формат учёбы</label><select id="guide-level" name="level" disabled>
+            <option value="">Все форматы</option><option value="language">Языковой курс</option><option value="bachelor">Бакалавриат</option><option value="master">Магистратура</option><option value="college">Колледж</option>
+          </select></div>
+          <div data-guide-panel="programs" hidden><label for="guide-language">Язык преподавания</label><select id="guide-language" name="language" disabled>
+            <option value="">Любой язык</option><option value="en">Английский</option><option value="zh">Китайский</option>
+          </select></div>
+        </div>
+        <details class="guide-exams" data-guide-panel="programs" hidden>
+          <summary>Добавить баллы экзаменов</summary>
+          <p>Оставь пустыми экзамены, которых пока нет. Баллы CSCA вводятся по предметам. Если вуз требует результат, но не публикует порог, это будет видно в карточке.</p>
+          <div class="guide-fields guide-score-fields">
+            <div><label for="guide-ielts">IELTS Academic · 0–9</label><input type="number" id="guide-ielts" name="ielts" min="0" max="9" step="0.5" inputmode="decimal"></div>
+            <div><label for="guide-toefl">TOEFL iBT</label><input type="number" id="guide-toefl" name="toefl" min="0" max="120" step="any" inputmode="decimal"></div>
+            <div><label for="guide-toefl-scale">Шкала TOEFL</label><select id="guide-toefl-scale" name="toeflScale"><option value="120">0–120</option><option value="6">1–6</option></select></div>
+            <div><label for="guide-sat">SAT · 400–1600</label><input type="number" id="guide-sat" name="sat" min="400" max="1600" step="10" inputmode="numeric"></div>
+          </div>
+          <fieldset class="guide-csca">
+            <legend>CSCA · до 100 баллов за предмет</legend>
+            <div class="guide-fields guide-score-fields">
+              <div><label for="guide-math">Математика</label><input type="number" id="guide-math" name="math" min="0" max="100" step="any"></div>
+              <div><label for="guide-physics">Физика</label><input type="number" id="guide-physics" name="physics" min="0" max="100" step="any"></div>
+              <div><label for="guide-chemistry">Химия</label><input type="number" id="guide-chemistry" name="chemistry" min="0" max="100" step="any"></div>
+              <div><label for="guide-chinese-stem">Китайский для STEM</label><input type="number" id="guide-chinese-stem" name="chineseStem" min="0" max="100" step="any"></div>
+              <div><label for="guide-chinese-humanities">Китайский для гуманитарных направлений</label><input type="number" id="guide-chinese-humanities" name="chineseHumanities" min="0" max="100" step="any"></div>
+            </div>
+          </fieldset>
+          <label class="checkbox-label"><input type="checkbox" name="below"> Показать также варианты с баллами ниже опубликованного минимума</label>
+        </details>
+        <div class="guide-form-actions"><button class="button jade" type="submit">Показать варианты</button><button class="button" type="reset">Сбросить</button></div>
+      </form>
+      <div class="guide-results-head" id="guide-results" tabindex="-1"><h2>Результаты</h2><p data-guide-status role="status"></p></div>
+      <div class="guide-results" data-guide-results></div>
+      <div class="guide-pager" data-guide-pager hidden><button class="button" type="button" data-guide-page="-1">← Назад</button><span data-guide-page-status></span><button class="button" type="button" data-guide-page="1">Дальше →</button></div>
+      <p class="guide-source"><a href="https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/t20260618_1441074.html">Минобразования КНР · официальный реестр</a><a href="https://www.csca.cn/">Официальный портал CSCA</a></p>
+      <noscript><p>Для фильтров включи JavaScript. Официальный реестр доступен по ссылке выше.</p></noscript>
+    </div>
+  </section>
+</main>
+<script type="module" src="/site-ui/university-guide.js?v=directory"></script>

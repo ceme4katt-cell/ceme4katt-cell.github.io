@@ -1,0 +1,80 @@
+.library-page .guide-overlook {
+  display: grid; align-items: center; min-height: min(68svh, 735px);
+  background-image: linear-gradient(90deg, #102625eb, #102625a0 42%, #1028261c 78%), url("/site-ui/guide-nanjing.webp");
+  background-position: center, 65% 50%;
+}
+.library-page .guide-overlook h1 { max-width: 14ch; }
+.guide-overlook .lead { max-width: 42ch; margin-top: 19px; }
+.guide-overlook .page-actions .button { gap: 15px; border-radius: 4px 4px 15px 4px; }
+.university-guide #guide-filters { background: #eef0e4; }
+.guide-intro, .guide-results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px 22px; flex-wrap: wrap; }
+.guide-intro h2, .guide-results-head h2 {
+  font: 400 clamp(2rem, 4.5vw, 4rem)/1.03 var(--serif); letter-spacing: -.04em; margin: 0;
+}
+.guide-intro p, .guide-results-head p { margin: 0; color: #36594e; }
+.guide-modes { display: flex; margin: 21px 0 10px; gap: 7px; flex-wrap: wrap; }
+.library-page .guide-modes button { border-radius: 4px 4px 14px 4px; }
+.library-page .guide-modes [aria-pressed="true"] { color: #fff9e9; background: #235149; border-color: #235149; }
+.guide-scope { color: #3d5e53; max-width: 78ch; margin-bottom: 15px; }
+.guide-form {
+  padding: clamp(15px,3vw,32px); border-radius: 4px 4px 25px 4px; background: #fffcf1; border: 1px solid #abbfaf;
+}
+.guide-fields { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.guide-fields > div { min-width: 0; }
+.guide-exams { border-top: 1px solid #c3d1c3; margin-top: 17px; padding-top: 12px; }
+.guide-exams > summary { cursor: pointer; color: #235247; font-weight: 700; padding-block: 8px; }
+.guide-exams p { margin-block: 4px 12px; color: #425d53; }
+.guide-csca { margin: 12px 0 0; padding: 10px 12px 13px; border: 1px solid #aebfac; border-radius: 5px; min-width: 0; }
+.guide-csca legend { font-weight: 650; color: #244b40; }
+.guide-csca .guide-fields { grid-template-columns: repeat(5, minmax(0,1fr)); align-items: end; }
+.guide-form-actions, .guide-pager, .guide-official, .guide-source { display: flex; flex-wrap: wrap; gap: 7px 12px; align-items: center; }
+.guide-form-actions { margin-top: 14px; }
+.library-page .guide-form-actions .button { border-radius: 4px 4px 15px 4px; }
+.guide-results-head { margin-block: 32px 12px; }
+.guide-results { display: grid; gap: 7px; }
+.guide-result {
+  min-width: 0; border: 1px solid #b8c7b8; border-radius: 3px 3px 16px 3px; background: #fbf8eb; overflow-wrap: anywhere;
+}
+.guide-result > summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  list-style: none; cursor: pointer; padding: 12px clamp(13px,2.5vw,24px);
+}
+.guide-result > summary::-webkit-details-marker { display: none; }
+.guide-result > summary:hover { background: #e5eddf; }
+.guide-result > summary::after { content: "+"; flex: 0 0 auto; min-width: 28px; color: #2c6052; font-size: 1.3rem; }
+.guide-result[open] > summary::after { content: "−"; }
+.guide-result-copy { display: grid; gap: 3px; color: #36594e; }
+.guide-result-copy strong { color: #183b38; font: 400 clamp(1.35rem,3vw,2rem)/1.12 var(--serif); }
+.guide-meta { color: #486553; font-size: .87rem; font-weight: 650; }
+.guide-match { justify-self: start; color: #4b4228; background: #f2e9cf; padding: 2px 9px; font-size: .86rem; }
+.guide-match[data-state="matched"] { color: #234c38; background: #deeadb; }
+.guide-match[data-state="below"] { color: #78432b; background: #f1e0d1; }
+.guide-result-body { padding: 13px clamp(13px,2.5vw,24px) 20px; border-top: 1px solid #c3d1c3; }
+.guide-result-body dl { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 21px; margin: 0; }
+.guide-result-body dt { color: #234c43; font-weight: 650; }
+.guide-result-body dd { margin: 0; }
+.guide-institution .guide-result + .guide-result { margin-top: 7px; }
+.guide-institution-sources { margin: 0 0 9px; }
+.guide-institution-sources:last-child { margin-bottom: 0; }
+.guide-match-notes { color: #435d51; padding-left: 1.35rem; margin-block: 13px 0; }
+.guide-official { margin-top: 15px; font-weight: 650; }
+.guide-pager { justify-content: start; margin-top: 14px; }
+.guide-pager button:disabled { opacity: .5; cursor: default; }
+.guide-source { margin-block: 21px 0; }
+.guide-empty { background: #fbf8ed; border-left: 3px solid #6b8f7e; padding: 13px 16px; margin-bottom: 0; }
+
+@media (max-width: 850px) {
+  .guide-fields, .guide-csca .guide-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .library-page .guide-overlook {
+    min-height: 57svh; background-position: center, 74% center;
+    background-image: linear-gradient(90deg, #102824ef, #10282483 81%), url("/site-ui/guide-nanjing.webp");
+  }
+  .guide-fields-search { grid-column: 1 / -1; grid-row: 1; }
+  .guide-fields { gap: 8px; }
+  .guide-form .guide-fields select { padding-inline: 5px; }
+  .guide-modes { gap: 5px; }
+  .library-page .guide-modes button { padding-inline: 11px; }
+  .guide-result-body dl { grid-template-columns: minmax(0,1fr); }
+}
