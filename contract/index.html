@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/site-ui/interior.css?v=overlook">
   <script src="/site-data/assets/logic.js" defer></script>
   <script src="/site-data/assets/analytics.js" defer></script>
-  <script src="/contract/contract.js?v=1" defer></script>
+  <script src="/contract/contract.js?v=3" defer></script>
   <style>
     .signature-pad { width: 100%; height: 180px; border: 2px solid #9fb0a7; border-radius: 8px; background: #fffdf7; touch-action: none; cursor: crosshair; display: block; }
     .signature-pad.is-empty { border-color: #c96a4a; }
@@ -27,6 +27,8 @@
     .suggest-list .suggest-empty { color: #6b7f78; cursor: default; }
     .hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
     .captcha-row b { white-space: nowrap; }
+    #contract-form :is(input,select).field-error { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, .16); background: #fdf3f0; }
+    #contract-form input[readonly] { background: #f1f3ec; color: #46604f; cursor: default; }
   </style>
 </head>
 <body class="library-page" data-surface="support">
@@ -58,7 +60,7 @@
         <ol class="steps">
           <li><h3>Заполните форму</h3><p>Данные подписанта и абитуриента вводятся один раз и подставляются во все документы.</p></li>
           <li><h3>Поставьте подпись</h3><p>Подпишите в поле на экране пальцем, стилусом или мышью. Это простая электронная подпись по статье 160 ГК РФ.</p></li>
-          <li><h3>Получите документы</h3><p>Три файла в формате Word сохранятся на устройство, а копии уйдут нам и на вашу почту автоматически.</p></li>
+          <li><h3>Получите документы</h3><p>Один файл Word со всеми тремя документами сохранится на устройство, а копии уйдут нам и на вашу почту автоматически. Отдельные файлы можно скачать кнопками после подписания.</p></li>
         </ol>
       </div>
       <div class="notice">
@@ -83,6 +85,8 @@
           <input name="city" required maxlength="80" data-suggest="cities" autocomplete="off" placeholder="Начните вводить, например «Мос»"></label></div>
         <div><label>Дата заключения
           <input name="doc_date" type="date" required></label></div>
+        <div><label>Номер договора <small class="muted">(присваивается автоматически)</small>
+          <input name="contract_no" readonly tabindex="-1" title="Формируется из даты заключения без разделителей"></label></div>
 
         <div class="full"><h3 style="margin-top:18px">Подписант (Заказчик)</h3></div>
         <div class="full"><label>Фамилия, имя, отчество

@@ -198,9 +198,6 @@
     if (input) input.value = "";
   };
   loadCaptcha();
-  if (!form.elements.doc_date.value) {
-    form.elements.doc_date.value = new Date().toISOString().slice(0, 10);
-  }
 
   const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
   const ruDate = iso => {
@@ -213,6 +210,28 @@
     const [y, m, d] = iso.split("-");
     return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y}`;
   };
+  // Номер договора: дата заполнения без разделителей + короткий случайный суффикс.
+  const contractNo = iso => {
+    const digits = (iso || new Date().toISOString().slice(0, 10)).replace(/-/g, "");
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(3)), b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    return `СТ-${digits}-${hex}`;
+  };
+  // Дата через years лет от указанной даты (для срока согласия).
+  const plusYears = (iso, years) => {
+    if (!iso) return null;
+    const [y, m, d] = iso.split("-").map(Number);
+    return shortDate(new Date(y + years, m - 1, d).toISOString().slice(0, 10));
+  };
+
+  if (!form.elements.doc_date.value) {
+    form.elements.doc_date.value = new Date().toISOString().slice(0, 10);
+  }
+  const contractNoInput = form.elements.contract_no;
+  const fillContractNo = () => {
+    if (contractNoInput) contractNoInput.value = contractNo(form.elements.doc_date.value);
+  };
+  fillContractNo();
+  form.elements.doc_date.addEventListener("change", fillContractNo);
 
   const docLine = (type, series, number, issued) => {
     const parts = [type || ""];
@@ -238,6 +257,8 @@
       city: (v.city || "").trim(),
       dateIso: v.doc_date,
       dateRu: ruDate(v.doc_date),
+      contractNo: v.contract_no || contractNo(v.doc_date),
+      consentUntil: plusYears(v.doc_date, 1),
       dateShort: shortDate(v.doc_date),
       signer: {
         name: (v.signer_name || "").trim(),
@@ -272,7 +293,7 @@
   const agreement = d => [
     ["t", "Рамочный договор оказания услуг"],
     ["t", "по поступлению в вузы Китая"],
-    ["c", `Договор № ${U}`],
+    ["c", `Договор № ${d.contractNo}`],
     ["c", `г. ${d.city} · ${d.dateRu}`],
     ["p", `Индивидуальный предприниматель Пивоварова Анастасия Алексеевна, ИНН 366322260106, ОГРНИП 325366800077313, далее — «Исполнитель», и ${customerLine(d)}, далее — «Заказчик», заключили настоящий договор. Услуги оказываются в интересах абитуриента ${d.abName} (дата рождения ${d.abBirth}), далее — «Абитуриент». Если Абитуриент совершеннолетний и сам заключает договор, он одновременно является Заказчиком.`],
     ["h", "1. Предмет договора"],
@@ -333,7 +354,7 @@
   const order = d => [
     ["t", "Заказ на услугу"],
     ["c", "Приложение № 1 к рамочному договору оказания услуг"],
-    ["c", `к договору № ${U} от ${d.dateRu}`],
+    ["c", `к договору № ${d.contractNo} от ${d.dateRu}`],
     ["c", `г. ${d.city} · ${d.dateRu}`],
     ["p", `Заказчик: ФИО / наименование ${d.signer.name} поручает Исполнителю оказать услуги в интересах Абитуриента: ФИО ${d.abName} (дата рождения ${d.abBirth}) на следующих согласованных условиях.`],
     ["h", "1. Тариф и объём работ"],
@@ -367,12 +388,12 @@
     ["p", abLine(d)],
     ...(d.abiturient ? [["p", `Документ: ${d.abiturient.doc}`]] : []),
     ...(d.authority ? [["p", `Основание полномочий (если применимо): ${d.authority}`]] : []),
-    ["p", `Настоящим отдельно от договора даю ИП Пивоваровой Анастасии Алексеевне (ИНН 366322260106, ОГРНИП 325366800077313, адрес: 394006, г. Воронеж, ул. Кирова, д. 28, e-mail: ip.pivovarova25@mail.ru), далее — «Оператор», согласие на обработку персональных данных Абитуриента исключительно для подготовки документов и сопровождения по договору № ${U} от ${d.dateRu}.`],
+    ["p", `Настоящим отдельно от договора даю ИП Пивоваровой Анастасии Алексеевне (ИНН 366322260106, ОГРНИП 325366800077313, адрес: 394006, г. Воронеж, ул. Кирова, д. 28, e-mail: ip.pivovarova25@mail.ru), далее — «Оператор», согласие на обработку персональных данных Абитуриента исключительно для подготовки документов и сопровождения по договору № ${d.contractNo} от ${d.dateRu}.`],
     ["h", "1. Данные и действия"],
     ["p", "1.1. Фамилия, имя, отчество, дата рождения, гражданство, контакты, сведения документа, удостоверяющего личность, сведения об образовании, успеваемости и квалификации, языковых результатах, достижениях, портфолио, мотивационные материалы и статусы заявок — только в объёме, необходимом для исполнения договора. Медицинские сведения и иные специальные категории этим согласием не охватываются."],
     ["p", "1.2. Сбор, запись, систематизация, хранение, уточнение, использование, обезличивание, блокирование, удаление и уничтожение с автоматизацией и без неё. Распространение неопределённому кругу лиц и рекламное использование не разрешаются. Передача конкретному получателю в КНР до оформления отдельного уточнённого согласия не производится."],
     ["h", "2. Срок и отзыв"],
-    ["p", `2.1. Согласие действует до «___» __________ 20___ г. либо до его отзыва, если это наступит раньше. Отозвать его можно заявлением на ip.pivovarova25@mail.ru или по адресу Оператора. Отзыв не отменяет законность уже совершённых действий; дальнейшая обработка прекращается, кроме случаев, допускаемых законом.`],
+    ["p", `2.1. Согласие действует в течение одного года — до ${d.consentUntil || "«___» __________ 20___ г."} либо до его отзыва, если это наступит раньше. Отозвать его можно заявлением на ip.pivovarova25@mail.ru или по адресу Оператора. Отзыв не отменяет законность уже совершённых действий; дальнейшая обработка прекращается, кроме случаев, допускаемых законом.`],
     ["gap"],
     ["sig", `Подпись: / ${d.signer.name} /`],
     ["p", `Дата: ${d.dateRu}`],
@@ -437,6 +458,7 @@
   const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
   const para = (kind, text, sigBase64) => {
     if (kind === "gap") return "<w:p/>";
+    if (kind === "pagebreak") return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
     if (kind === "sig") {
       const cx = 2286000, cy = 762000;
       return `<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="1" name="Подпись"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="signature.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p><w:p><w:r><w:t xml:space="preserve">${esc(text)}</w:t></w:r></w:p>`;
@@ -480,9 +502,18 @@
   const statusText = document.getElementById("doc-status");
   const filesBox = document.getElementById("doc-files");
 
+  // Подсветка невалидных полей: стиль .field-error (виден и на мобильных).
+  const clearFieldError = e => {
+    const t = e.target;
+    if (t && t.classList && t.classList.contains("field-error")) t.classList.remove("field-error");
+  };
+  form.addEventListener("input", clearFieldError);
+  form.addEventListener("change", clearFieldError);
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
     statusBox.classList.remove("error");
+    form.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
 
     // Honeypot: заполненное роботом скрытое поле · тихий фейковый успех.
     if (form.elements.contract_website && form.elements.contract_website.value) {
@@ -493,11 +524,31 @@
       return;
     }
 
-    if (!form.reportValidity()) { statusBox.textContent = "Проверьте выделенные поля формы."; return; }
+    if (!form.reportValidity()) {
+      for (const el of form.elements) {
+        if (el.willValidate && !el.checkValidity() && el.type !== "checkbox" && el.type !== "radio") {
+          el.classList.add("field-error");
+        }
+      }
+      const firstBad = form.querySelector(".field-error");
+      if (firstBad) firstBad.scrollIntoView({ block: "center", behavior: "smooth" });
+      statusBox.classList.add("error");
+      statusBox.textContent = "Проверьте выделенные поля формы.";
+      return;
+    }
     if (form.elements.role.value !== "self") {
       const ab = form.elements.ab_name;
-      if (!ab.value.trim()) { ab.setAttribute("aria-invalid", "true"); ab.focus(); statusBox.classList.add("error"); statusBox.textContent = "Впишите данные абитуриента — подписываете не он."; return; }
+      if (!ab.value.trim()) {
+        ab.setAttribute("aria-invalid", "true");
+        ab.classList.add("field-error");
+        ab.focus();
+        ab.scrollIntoView({ block: "center", behavior: "smooth" });
+        statusBox.classList.add("error");
+        statusBox.textContent = "Впишите данные абитуриента — подписываете не он.";
+        return;
+      }
       ab.removeAttribute("aria-invalid");
+      ab.classList.remove("field-error");
     }
 
     // Капча: ответ должен совпадать с примером (на сервере — по подписи).
@@ -566,7 +617,13 @@
       delivered = response.ok;
     } catch { delivered = false; }
 
-    for (const f of files) download(f.name, f.bytes);
+    // Один общий файл со всеми документами: мобильные браузеры блокируют
+    // несколько автоматических скачиваний — отдельные файлы доступны кнопками ниже.
+    download(`Dogovor-Zakaz-Soglasie-${slug}-${stamp}.docx`, buildDocx([
+      ...agreement(d), ["pagebreak"],
+      ...order(d), ["pagebreak"],
+      ...consent(d)
+    ], sig));
 
     resultBox.hidden = false;
     filesBox.innerHTML = "";
