@@ -1,17 +1,337 @@
-/* Синотека — онлайн-подписание договора.
-   Форма · три документа Word (.docx) с автозаполнением и подписью 
-   скачивание на устройство + отправка копий на сервер (/api/contract). */
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-договор — Синотека</title>
+<meta name="description" content="Подпишите рамочный договор, заказ на услугу и согласие на обработку данных онлайн: данные из формы автоматически попадут во все три документа.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2b26'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23d8b45a'%3E学%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0f2b26; --ink-2:#16382f; --jade:#1a403e; --jade-2:#25594f;
+  --cream:#fff9ea; --paper:#fffdf4; --gold:#d8b45a; --gold-2:#b8933e;
+  --green:#4f9d7a; --green-2:#3b8261;
+  --line:#d8d2bd; --text:#22332d; --muted:#5f7268; --err:#c0392b;
+  --radius:14px;
+  --shadow:0 18px 50px rgba(9,32,27,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.55;
+  background:
+    radial-gradient(1100px 520px at 85% -8%, rgba(216,180,90,.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(79,157,122,.14), transparent 55%),
+    linear-gradient(160deg,#0d2621 0%, #123128 42%, #0f2b26 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ---------- Шапка ---------- */
+.app-header{padding:26px 0 8px}
+.app-header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
+.brand-seal{width:44px;height:44px;border-radius:12px;background:var(--jade-2);border:1px solid rgba(216,180,90,.5);
+  display:grid;place-items:center;font-size:24px;color:var(--gold);flex:none}
+.brand b{font-size:20px;letter-spacing:.02em}
+.brand small{display:block;font-size:12px;color:#c8d6cc;font-weight:400}
+.header-contacts{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.header-contacts a{color:#e9e2c8;text-decoration:none;border-bottom:1px dotted rgba(233,226,200,.5)}
+.header-contacts a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* ---------- Герой ---------- */
+.hero{padding:34px 0 26px;color:var(--cream)}
+.kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  border:1px solid rgba(216,180,90,.45);border-radius:999px;padding:6px 14px;margin:0 0 14px;background:rgba(216,180,90,.08)}
+.hero h1{margin:0 0 12px;font-size:clamp(26px,4.6vw,40px);line-height:1.15;font-weight:750;letter-spacing:-.01em}
+.hero .lead{margin:0;max-width:640px;color:#d6e2d8;font-size:17px}
+
+/* ---------- Шаги ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 0;padding:0;list-style:none}
+.steps li{background:rgba(255,249,234,.06);border:1px solid rgba(255,249,234,.16);border-radius:var(--radius);padding:18px;backdrop-filter:blur(4px)}
+.steps .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;margin-bottom:10px}
+.steps h3{margin:0 0 6px;font-size:16px;color:var(--cream)}
+.steps p{margin:0;font-size:14px;color:#c9d8cd}
+
+/* ---------- Карточка формы ---------- */
+.card{
+  background:var(--paper);border-radius:18px;box-shadow:var(--shadow);
+  border:1px solid rgba(216,180,90,.35);margin:26px 0 40px;overflow:hidden;
+}
+.card-head{background:linear-gradient(135deg,var(--jade) 0%,var(--jade-2) 100%);color:var(--cream);padding:22px 26px}
+.card-head h2{margin:0;font-size:22px}
+.card-head p{margin:6px 0 0;font-size:14px;color:#cfe0d3}
+.card-body{padding:26px}
+
+/* ---------- Секции с номерами ---------- */
+.section{margin:0 0 30px}
+.section-title{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:18px;color:var(--ink)}
+.section-title .badge{flex:none;width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-size:15px;font-weight:800}
+.section-title::after{content:"";height:1px;flex:1;background:var(--line)}
+
+/* ---------- Сетка полей ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.grid .full{grid-column:1/-1}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+label{display:block;font-size:13.5px;font-weight:650;color:var(--ink);margin-bottom:2px}
+label small{font-weight:400;color:var(--muted)}
+input,select{
+  width:100%;margin-top:6px;padding:11px 13px;font:inherit;font-size:15px;color:var(--text);
+  background:#fff;border:1.5px solid var(--line);border-radius:10px;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(79,157,122,.18)}
+input::placeholder{color:#9aa79e;font-weight:400}
+input[readonly]{background:#f1f3e8;color:#46604f;cursor:default}
+.field-help{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.group-box{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:4px;background:#fffef9}
+.group-box > .field-group-title{display:block;font-weight:700;color:var(--ink);margin:0 0 12px;font-size:14.5px}
+
+/* ---------- Чекбоксы ---------- */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.checks{grid-template-columns:1fr}}
+.checkbox-label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px;color:var(--text);
+  background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;margin:0;transition:border-color .15s, background .15s}
+.checkbox-label:hover{border-color:var(--green)}
+.checkbox-label input{width:auto;margin:3px 0 0;accent-color:var(--green-2)}
+.checkbox-label:has(input:checked){border-color:var(--green);background:#f0f7f0}
+
+/* ---------- Подпись ---------- */
+.signature-pad{width:100%;height:190px;border:2px dashed #9fb0a7;border-radius:12px;background:#fffdf7;
+  touch-action:none;cursor:crosshair;display:block}
+.signature-pad.is-empty{border-color:var(--err);background:#fdf3f0}
+.signature-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- Кнопки ---------- */
+.button{display:inline-block;border:none;cursor:pointer;text-decoration:none;text-align:center;
+  font:inherit;font-weight:700;font-size:15.5px;padding:13px 26px;border-radius:12px;transition:transform .12s, box-shadow .12s, background .12s}
+.button:active{transform:translateY(1px)}
+.button.primary{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:var(--ink);
+  box-shadow:0 8px 22px rgba(216,180,90,.4)}
+.button.primary:hover{box-shadow:0 12px 28px rgba(216,180,90,.55);transform:translateY(-1px)}
+.button.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.button.ghost:hover{border-color:var(--green)}
+.button.jade{background:linear-gradient(135deg,var(--jade-2),var(--jade));color:var(--cream)}
+.submit-row{margin-top:6px}
+.submit-row .button{width:100%;padding:16px;font-size:17px}
+
+/* ---------- Подсказки ---------- */
+.suggest-wrap{position:relative}
+.suggest-list{position:absolute;z-index:40;top:calc(100% + 3px);left:0;right:0;max-height:240px;overflow:auto;
+  margin:0;padding:4px;list-style:none;background:#fffdf4;border:1.5px solid var(--green);border-radius:10px;
+  box-shadow:0 14px 32px rgba(15,43,38,.25)}
+.suggest-list li{padding:9px 11px;border-radius:7px;cursor:pointer;font-size:14.5px}
+.suggest-list li:hover,.suggest-list li.is-active{background:#eaf3ea}
+.suggest-list .suggest-empty{color:var(--muted);cursor:default}
+
+/* ---------- Ошибки, капча, результат ---------- */
+.field-error{border-color:var(--err) !important;box-shadow:0 0 0 3px rgba(192,57,43,.16) !important;background:#fdf3f0 !important}
+.form-message{margin-top:16px;font-weight:650;font-size:15px;color:var(--green-2);min-height:1.4em}
+.form-message.error{color:var(--err)}
+.captcha-row label{font-size:14.5px}
+.captcha-row b{white-space:nowrap;color:var(--jade)}
+.hp-field{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}
+.doc-result{border:1.5px solid var(--green);border-radius:14px;padding:22px;margin:0 0 30px;background:#f0f7ef}
+.doc-result h2{margin:0 0 8px;font-size:20px;color:var(--ink)}
+.doc-files{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.doc-files a{text-decoration:none;font-size:14.5px;padding:11px 18px}
+
+/* ---------- Подвал ---------- */
+.app-footer{border-top:1px solid rgba(255,249,234,.14);padding:22px 0 34px;color:#b9cabe;font-size:13.5px}
+.app-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.app-footer a{color:#e9e2c8;text-decoration:none}
+.app-footer a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="app-header"><div class="wrap app-header-inner">
+  <a class="brand" href="/"><span class="brand-seal" aria-hidden="true">学</span><span><b>Синотека</b><small>учёба в Китае · онлайн-договор</small></span></a>
+  <div class="header-contacts">
+    <a href="tel:+79993484461">+7 999 348-44-61</a>
+    <a href="mailto:info@sinoteka.ru">info@sinoteka.ru</a>
+    <a href="https://t.me/EXPERTSINOTEKA" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">Онлайн-подписание</p>
+    <h1>Заключение договора онлайн</h1>
+    <p class="lead">Заполните данные один раз — они автоматически попадут во все три документа: рамочный договор, заказ на услугу и согласие на обработку данных. Поставьте подпись на экране и скачайте готовые файлы.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Заполните форму</h3><p>Данные подписанта и абитуриента вводятся один раз — с подсказками для городов, регионов, ЗАГС и органов выдачи.</p></li>
+      <li><span class="num">2</span><h3>Поставьте подпись</h3><p>Подпишите в поле на экране пальцем, стилусом или мышью. Это простая электронная подпись по статье 160 ГК РФ.</p></li>
+      <li><span class="num">3</span><h3>Получите документы</h3><p>Один файл Word со всеми тремя документами сохранится на устройство. Отдельные файлы можно скачать кнопками после подписания.</p></li>
+    </ol>
+  </section>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Данные для договора</h2>
+      <p>Поля с подсказками подставляют город, индекс и формулировки автоматически — выберите вариант из списка. Все поля документов обязательны.</p>
+    </div>
+    <div class="card-body">
+
+    <form id="contract-form" novalidate>
+
+      <!-- 1. Общие сведения -->
+      <div class="section">
+        <h2 class="section-title"><span class="badge">1</span>Общие сведения</h2>
+        <div class="grid">
+          <div><label>Кто подписывает документы</label>
+            <select name="role" required>
+              <option value="">Выберите</option>
+              <option value="self">Сам абитуриент (совершеннолетний)</option>
+              <option value="parent">Родитель</option>
+              <option value="representative">Законный представитель</option>
+            </select></div>
+          <div><label>Город составления документов</label>
+            <input name="city" required maxlength="80" data-suggest="cities" autocomplete="off" placeholder="Начните вводить, например «Мос»"></div>
+          <div><label>Дата заключения</label>
+            <input name="doc_date" type="date" required></div>
+          <div><label>Номер договора <small>(присваивается автоматически)</small></label>
+            <input name="contract_no" readonly tabindex="-1" title="Формируется из даты заключения без разделителей"></div>
+        </div>
+      </div>
+
+      <!-- 2. Подписант -->
+      <div class="section">
+        <h2 class="section-title"><span class="badge">2</span>Подписант (Заказчик)</h2>
+        <div class="grid">
+          <div class="full"><label>Фамилия, имя, отчество</label>
+            <input name="signer_name" required minlength="5" maxlength="120" autocomplete="name" placeholder="Полностью, как в паспорте"></div>
+          <div><label>Дата рождения <small>(не младше 18 лет)</small></label>
+            <input name="signer_birth" type="date" required></div>
+          <div class="full"><span class="field-group-title" style="display:block;font-weight:700;margin:0 0 12px;font-size:14.5px">Документ, удостоверяющий личность подписанта</span>
+          <div class="group-box"><div class="grid">
+            <div><label>Тип документа</label>
+              <input name="signer_doc_type" required maxlength="60" data-suggest="signer-doc-types" autocomplete="off" placeholder="Начните вводить: паспорт, свидетельство…"></div>
+            <div><label>Серия <small>(обязательно)</small></label>
+              <input name="signer_doc_series" required pattern="[0-9A-Za-z -]{1,12}" maxlength="12" placeholder="Для паспорта РФ — 4 цифры"></div>
+            <div><label>Номер</label>
+              <input name="signer_doc_number" required inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" placeholder="000000"></div>
+            <div class="full"><label>Кем и когда выдан</label>
+              <input name="signer_doc_issued" required minlength="5" maxlength="200" data-suggest="passport-issued" autocomplete="off" placeholder="Начните вводить: ТП, ОВМ, отдел полиции…"></div>
+          </div></div></div>
+          <div class="full"><span class="field-group-title" style="display:block;font-weight:700;margin:0 0 12px;font-size:14.5px">Адрес регистрации подписанта</span>
+          <div class="group-box"><div class="grid">
+            <div><label>Индекс</label>
+              <input name="addr_index" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Подставится после выбора города"></div>
+            <div><label>Регион / область / республика</label>
+              <input name="addr_region" required maxlength="80" data-suggest="regions" autocomplete="off" placeholder="Начните вводить, например «Вор»"></div>
+            <div><label>Город</label>
+              <input name="addr_city" required maxlength="80" data-suggest="cities-autoidx" autocomplete="off" placeholder="Например, Воронеж"></div>
+            <div><label>Улица</label>
+              <input name="addr_street" required maxlength="120" placeholder="Например, ул. Ленина"></div>
+            <div><label>Дом</label>
+              <input name="addr_house" required maxlength="20" placeholder="Дом, корпус"></div>
+            <div><label>Квартира <small>(обязательно)</small></label>
+              <input name="addr_flat" required maxlength="20" placeholder="При отсутствии — прочерк"></div>
+          </div></div></div>
+          <div><label>Телефон</label>
+            <input name="signer_phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+7 ___ ___-__-__"></div>
+          <div><label>Электронная почта</label>
+            <input name="signer_email" type="email" required maxlength="120" autocomplete="email" placeholder="Для отправки копий документов"></div>
+        </div>
+      </div>
+
+      <!-- 3. Абитуриент -->
+      <div class="section" id="abiturient-block" hidden>
+        <h2 class="section-title"><span class="badge">3</span>Абитуриент (если подписывает не он)</h2>
+        <div class="grid">
+          <div class="full"><label>Фамилия, имя, отчество абитуриента</label>
+            <input name="ab_name" maxlength="120" placeholder="Полностью, как в документах"></div>
+          <div><label>Дата рождения абитуриента</label>
+            <input name="ab_birth" type="date"></div>
+          <div><label>Тип документа абитуриента</label>
+            <input name="ab_doc_type" maxlength="60" data-suggest="ab-doc-types" autocomplete="off" placeholder="Начните вводить: свидетельство, паспорт…"></div>
+          <div><label>Серия <small>(обязательно)</small></label>
+            <input name="ab_doc_series" pattern="[0-9A-Za-z -]{1,12}" maxlength="12" placeholder="Для свидетельства — прочерк"></div>
+          <div><label>Номер документа</label>
+            <input name="ab_doc_number" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" placeholder="000000"></div>
+          <div class="full"><label>Кем и когда выдан документ абитуриента</label>
+            <input name="ab_doc_issued" maxlength="200" data-suggest="giss-issued" autocomplete="off" placeholder="Начните вводить: ЗАГС…"></div>
+          <div class="full"><label>Кем приходится абитуриенту (основание полномочий)</label>
+            <input name="authority" maxlength="60" data-suggest="authorities" autocomplete="off" placeholder="Начните вводить: мать, отец…"></div>
+        </div>
+      </div>
+
+      <!-- 4. Услуги -->
+      <div class="section">
+        <h2 class="section-title"><span class="badge">4</span>Услуги по заказу</h2>
+        <p class="field-help" style="margin:0 0 12px">Отметьте услуги, которые хотите заказать. Состав попадёт в «Заказ на услугу»; стоимость согласуется отдельно.</p>
+        <div class="checks">
+          <label class="checkbox-label"><input type="checkbox" name="svc" value="Консультация" checked><span>Консультация</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="svc" value="Анализ профиля и подбор вузов или программ"><span>Анализ профиля и подбор вузов или программ</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="svc" value="План поступления"><span>План поступления</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="svc" value="Проверка комплекта документов"><span>Проверка комплекта документов</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="svc" value="Помощь с заполнением и подачей заявок"><span>Помощь с заполнением и подачей заявок</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="svc" value="Переписка с вузами"><span>Переписка с вузами</span></label>
+          <label class="checkbox-label"><input type="checkbox" name="svc" value="Информационная поддержка по грантам и визовым требованиям"><span>Информационная поддержка по грантам и визовым требованиям</span></label>
+        </div>
+      </div>
+
+      <!-- 5. Подпись -->
+      <div class="section">
+        <h2 class="section-title"><span class="badge">5</span>Подпись</h2>
+        <canvas class="signature-pad" id="signature-pad" width="900" height="190" aria-label="Поле для подписи"></canvas>
+        <div class="signature-row">
+          <button type="button" class="button ghost" id="signature-clear">Очистить подпись</button>
+          <p class="field-help" style="margin:0">Подпишите внутри рамки. Подпись будет вставлена во все три документа.</p>
+        </div>
+      </div>
+
+      <!-- 6. Проверка и отправка -->
+      <div class="section">
+        <h2 class="section-title"><span class="badge">6</span>Проверка и отправка</h2>
+        <div class="grid">
+          <div class="full captcha-row"><label>Сколько будет <b id="captcha-q">…</b>? <small>(проверка, что вы не робот)</small></label>
+            <input name="captcha" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" autocomplete="off" placeholder="Ответ"></div>
+          <input type="text" name="contract_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="full"><label class="checkbox-label"><input type="checkbox" name="consent" required><span>Подтверждаю, что подпись в поле выше поставлена мной лично. Принимаю <a href="/privacy/">оферту о политике конфиденциальности</a> и даю согласие на обработку указанных данных ИП Пивоваровой А. А. Согласен(на) получить подписанные документы и копии по электронной почте.</span></label></div>
+          <div class="full submit-row"><button class="button primary" type="submit">Подписать и подготовить документы</button>
+            <p class="field-help">После нажатия документы скачаются на устройство. Исполнитель — ИП Пивоварова Анастасия Алексеевна (ИНН 366322260106, ОГРНИП 325366800077313, г. Воронеж).</p></div>
+        </div>
+        <div class="form-message" role="status" aria-live="polite"></div>
+      </div>
+
+    </form>
+    </div>
+  </div>
+
+  <div class="doc-result" id="doc-result" hidden>
+    <h2>Документы готовы</h2>
+    <p id="doc-status">Файлы сохраняются на устройство.</p>
+    <div class="doc-files" id="doc-files"></div>
+    <p class="field-help" style="margin-top:14px">Если файл не скачался автоматически, используйте кнопки выше. Оригиналы обмениваются по почте; по запросу вышлем дубликаты.</p>
+  </div>
+
+</main>
+
+<footer class="app-footer"><div class="wrap">
+  <span>© 2026 Синотека · ООО «РусГлобалЭкспорт» · Исполнитель по договору: ИП Пивоварова А. А.</span>
+  <span><a href="/privacy/">Обработка персональных данных</a> · <a href="/">Сайт Синотеки</a></span>
+</div></footer>
+
+<script>
+/* Синотека — мини-приложение онлайн-подписания договора (self-contained). */
 (() => {
   "use strict";
 
   const form = document.getElementById("contract-form");
   if (!form) return;
 
-  /* ---------- Подпись ---------- */
+  /* ---------- Подпись (canvas) ---------- */
   const pad = document.getElementById("signature-pad");
   const ctx = pad.getContext("2d");
   let drawing = false, signed = false;
-  // Защита от «автоматических» подписей: считаем штрихи, точки и длительность.
   let sigStats = { strokes: 0, points: 0, start: 0, end: 0 };
   const resetSigStats = () => { sigStats = { strokes: 0, points: 0, start: 0, end: 0 }; };
   const signatureLooksHuman = () =>
@@ -21,7 +341,7 @@
     const rect = pad.getBoundingClientRect();
     const snapshot = signed ? ctx.getImageData(0, 0, pad.width, pad.height) : null;
     pad.width = Math.max(300, rect.width * ratio);
-    pad.height = 180 * ratio;
+    pad.height = 190 * ratio;
     ctx.lineWidth = 3 * ratio;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -57,7 +377,6 @@
     resetSigStats();
   });
   const signaturePng = () => {
-    // Обрезаем пустые поля и уменьшаем до разумного размера для вставки в документ.
     const copy = document.createElement("canvas");
     copy.width = pad.width; copy.height = pad.height;
     copy.getContext("2d").drawImage(pad, 0, 0);
@@ -82,10 +401,8 @@
     return out.toDataURL("image/png").split(",")[1];
   };
 
-  /* ---------- Данные формы ---------- */
+  /* ---------- Блок абитуриента ---------- */
   const abiturientBlock = document.getElementById("abiturient-block");
-  // Поля блока абитуриента включаем/выключаем вместе с блоком: иначе required
-  // скрытых полей мешает отправке, а пустые видимые — проходят валидацию.
   const AB_REQUIRED = ["ab_name", "ab_birth", "ab_doc_type", "ab_doc_series", "ab_doc_number", "ab_doc_issued", "authority"];
   const setAbiturientVisible = visible => {
     abiturientBlock.hidden = !visible;
@@ -109,13 +426,45 @@
     form.elements.signer_birth.max = adult.toISOString().slice(0, 10);
   }
 
-  /* ---------- Автоподсказки (города и регионы РФ) ---------- */
-  const RF_CITIES = ["Абакан","Анадырь","Архангельск","Астрахань","Барнаул","Белгород","Биробиджан","Благовещенск","Брянск","Великий Новгород","Владивосток","Владикавказ","Владимир","Волгоград","Вологда","Воронеж","Горно-Алтайск","Грозный","Екатеринбург","Иваново","Ижевск","Иркутск","Йошкар-Ола","Казань","Калининград","Калуга","Кемерово","Киров","Кострома","Краснодар","Красноярск","Курган","Курск","Кызыл","Липецк","Магадан","Магас","Майкоп","Махачкала","Москва","Мурманск","Нальчик","Нарьян-Мар","Нижний Новгород","Новосибирск","Омск","Орёл","Оренбург","Пенза","Пермь","Петрозаводск","Петропавловск-Камчатский","Псков","Ростов-на-Дону","Рязань","Салехард","Самара","Санкт-Петербург","Саранск","Саратов","Симферополь","Смоленск","Ставрополь","Сыктывкар","Тамбов","Тверь","Томск","Тула","Тюмень","Улан-Удэ","Ульяновск","Уфа","Хабаровск","Ханты-Мансийск","Чебоксары","Челябинск","Черкесск","Чита","Элиста","Южно-Сахалинск","Якутск","Ярославль","Артём","Балашиха","Батайск","Брянск","Владивосток","Волжский","Вологда","Железнодорожный","Ивантеевка","Калининград","Кемерово","Коломна","Комсомольск-на-Амуре","Королёв","Красногорск","Люберцы","Мытищи","Набережные Челны","Нижневартовск","Нижнекамск","Новокузнецк","Новокуйбышевск","Новочеркасск","Норильск","Одинцово","Орехово-Зуево","Подольск","Прокопьевск","Пятигорск","Рубцовск","Рыбинск","Северодвинск","Сочи","Сургут","Сызрань","Таганрог","Тольятти","Уссурийск","Химки","Шахты","Энгельс","Якутск",
+  /* ---------- Словари подсказок ---------- */
+  const RF_CITIES = ["Абакан","Анадырь","Архангельск","Астрахань","Барнаул","Белгород","Биробиджан","Благовещенск","Брянск","Великий Новгород","Владивосток","Владикавказ","Владимир","Волгоград","Волжский","Вологда","Воронеж","Горно-Алтайск","Грозный","Екатеринбург","Иваново","Ижевск","Иркутск","Йошкар-Ола","Казань","Калининград","Калуга","Кемерово","Киров","Коломна","Комсомольск-на-Амуре","Королёв","Кострома","Краснодар","Красногорск","Красноярск","Курган","Курск","Кызыл","Липецк","Люберцы","Магадан","Магас","Майкоп","Махачкала","Москва","Мурманск","Мытищи","Набережные Челны","Нальчик","Нарьян-Мар","Нижневартовск","Нижнекамск","Нижний Новгород","Новокузнецк","Новосибирск","Норильск","Одинцово","Омск","Орёл","Оренбург","Пенза","Пермь","Петрозаводск","Петропавловск-Камчатский","Подольск","Псков","Пятигорск","Ростов-на-Дону","Рязань","Салехард","Самара","Санкт-Петербург","Саранск","Саратов","Симферополь","Смоленск","Сочи","Ставрополь","Сургут","Сыктывкар","Тамбов","Тверь","Тольятти","Томск","Тула","Тюмень","Улан-Удэ","Ульяновск","Уфа","Хабаровск","Ханты-Мансийск","Чебоксары","Челябинск","Черкесск","Чита","Элиста","Южно-Сахалинск","Якутск","Ярославль",
     // Города Казахстана
     "Алматы","Астана","Шымкент","Караганда","Актобе","Тараз","Павлодар","Усть-Каменогорск","Семей","Атырау","Костанай","Кызылорда","Петропавловск","Актау","Туркестан","Талдыкорган","Экибастуз","Темиртау","Жезказган","Кентау","Балхаш","Текели","Байконур","Кокшетау"];
   const RF_REGIONS = ["Алтайский край","Амурская обл.","Архангельская обл.","Астраханская обл.","Белгородская обл.","Брянская обл.","Владимирская обл.","Волгоградская обл.","Вологодская обл.","Воронежская обл.","г. Москва","г. Санкт-Петербург","г. Севастополь","Еврейская авт. обл.","Забайкальский край","Ивановская обл.","Иркутская обл.","Кабардино-Балкарская Респ.","Калининградская обл.","Калужская обл.","Камчатский край","Карачаево-Черкесская Респ.","Кемеровская обл.","Кировская обл.","Костромская обл.","Краснодарский край","Красноярский край","Курганская обл.","Курская обл.","Ленинградская обл.","Липецкая обл.","Магаданская обл.","Московская обл.","Мурманская обл.","Ненецкий авт. округ","Нижегородская обл.","Новгородская обл.","Новосибирская обл.","Омская обл.","Оренбургская обл.","Орловская обл.","Пензенская обл.","Пермский край","Приморский край","Псковская обл.","Республика Адыгея","Республика Алтай","Республика Башкортостан","Республика Бурятия","Республика Дагестан","Республика Ингушетия","Республика Калмыкия","Республика Карелия","Республика Коми","Республика Крым","Республика Марий Эл","Республика Мордовия","Республика Саха (Якутия)","Республика Северная Осетия — Алания","Республика Татарстан","Республика Тыва","Республика Хакасия","Ростовская обл.","Рязанская обл.","Самарская обл.","Саратовская обл.","Сахалинская обл.","Свердловская обл.","Смоленская обл.","Ставропольский край","Тамбовская обл.","Тверская обл.","Томская обл.","Тульская обл.","Тюменская обл.","Удмуртская Респ.","Ульяновская обл.","Хабаровский край","Ханты-Мансийский авт. округ — Югра","Челябинская обл.","Чеченская Респ.","Чувашская Респ.","Чукотский авт. округ","Ямало-Ненецкий авт. округ","Ярославская обл."];
+  const SIGNER_DOC_TYPES = ["Паспорт гражданина РФ","Иностранный паспорт","Временное удостоверение личности","Иной документ"];
+  const AB_DOC_TYPES = ["Свидетельство о рождении","Паспорт гражданина РФ","Иностранный паспорт","Иной документ"];
+  const AUTHORITIES = ["мать","отец","законный представитель","опекун","попечитель"];
 
-  const attachSuggest = (input, items) => {
+  // Индексы крупнейших городов: подставляются после выбора города из подсказок.
+  const CITY_INDEX = {
+    "Москва":"101000","Санкт-Петербург":"190000","Новосибирск":"630000","Екатеринбург":"620000",
+    "Казань":"420000","Нижний Новгород":"603000","Самара":"443000","Омск":"644000","Челябинск":"454000",
+    "Ростов-на-Дону":"344000","Уфа":"450000","Красноярск":"660000","Воронеж":"394000","Пермь":"614000",
+    "Волгоград":"400000","Краснодар":"350000","Саратов":"410000","Тюмень":"625000","Тольятти":"445000",
+    "Ижевск":"426000","Барнаул":"656000","Ульяновск":"432000","Иркутск":"664000","Хабаровск":"680000",
+    "Ярославль":"150000","Владивосток":"690000","Махачкала":"367000","Томск":"634000","Оренбург":"460000",
+    "Кемерово":"650000","Новокузнецк":"654000","Рязань":"390000","Астрахань":"414000","Набережные Челны":"423000",
+    "Пенза":"440000","Киров":"610000","Липецк":"398000","Чебоксары":"428000","Калининград":"236000",
+    "Тула":"300000","Курск":"305000","Ставрополь":"355000","Сочи":"354000","Иваново":"153000",
+    "Брянск":"241000","Белгород":"308000","Владимир":"600000","Кострома":"156000","Волгоградская":"400000",
+    "Архангельск":"163000","Курган":"640000","Смоленск":"214000","Калуга":"248000","Чита":"672000",
+    "Орёл":"302000","Владикавказ":"362000","Грозный":"364000","Мурманск":"183000","Тамбов":"392000",
+    "Псков":"180000","Нальчик":"360000","Йошкар-Ола":"424000","Сыктывкар":"167000","Благовещенск":"675000",
+    "Черкесск":"369000","Элиста":"358000","Кызыл":"667000","Барнаул":"656000","Магадан":"685000",
+    "Магас":"386000","Нарьян-Мар":"166000","Анадырь":"689000","Горно-Алтайск":"649000","Салехард":"629000",
+    "Симферополь":"295000","Ханты-Мансийск":"628000","Улан-Удэ":"670000","Петрозаводск":"185000","Вологда":"160000",
+    "Саранск":"430000","Великий Новгород":"173000","Биробиджан":"679000","Петропавловск-Камчатский":"683000","Южно-Сахалинск":"693000",
+    "Якутск":"677000","Сургут":"628400","Нижневартовск":"628600","Норильск":"663300","Таганрог":"347900",
+    "Комсомольск-на-Амуре":"681000","Уссурийск":"692500","Семей":"071400","Алматы":"050000","Астана":"010000",
+    "Шымкент":"160000","Караганда":"100000","Актобе":"030000","Тараз":"080000","Павлодар":"140000",
+    "Усть-Каменогорск":"070000","Атырау":"060000","Костанай":"110000","Кызылорда":"120000","Петропавловск":"150000",
+    "Актау":"130000","Туркестан":"161200","Талдыкорган":"040000","Экибастуз":"071300","Темиртау":"101400",
+    "Жезказган":"101200","Кентау":"160400","Балхаш":"100300","Байконур":"101900","Кокшетау":"020000"
+  };
+
+  /* ---------- Подсказки в полях ---------- */
+  // items может быть массивом или функцией; onPick — действие после выбора варианта.
+  const attachSuggest = (input, items, onPick) => {
     if (!input) return;
     const wrap = document.createElement("div");
     wrap.className = "suggest-wrap";
@@ -127,11 +476,13 @@
     wrap.append(list);
     let active = -1;
     const norm = s => s.toLowerCase().replace(/ё/g, "е");
+    const getItems = () => (typeof items === "function" ? items() : items) || [];
     const render = () => {
       const q = norm(input.value.trim());
+      const all = getItems();
       const matches = q
-        ? [...new Set(items.filter(x => norm(x).includes(q)))].slice(0, 8)
-        : [];
+        ? [...new Set(all.filter(x => norm(x).includes(q)))].slice(0, 8)
+        : all.slice(0, 8);
       list.innerHTML = "";
       active = -1;
       if (!matches.length) { list.hidden = true; return; }
@@ -143,6 +494,7 @@
           input.value = m;
           list.hidden = true;
           input.dispatchEvent(new Event("input", { bubbles: true }));
+          if (onPick) onPick(m);
         });
         list.append(li);
       }
@@ -163,20 +515,70 @@
         opts[active] && opts[active].scrollIntoView({ block: "nearest" });
       } else if (e.key === "Enter" && active >= 0) {
         e.preventDefault();
-        input.value = opts[active].textContent;
+        const v = opts[active].textContent;
+        input.value = v;
         list.hidden = true;
+        if (onPick) onPick(v);
       } else if (e.key === "Escape") {
         list.hidden = true;
       }
     });
   };
+
+  // Кем выдан паспорт подписанта: типовые формулировки ОВМ/ТП/ОВД с учётом региона.
+  const passportIssuers = () => {
+    const r = (form.elements.addr_region.value || "").trim();
+    const base = ["МВД России","УМВД России","МФЦ"];
+    if (!r) return base;
+    const short = r.replace(/^г\. /, "").replace(/\s*(край|обл\.|область|Респ\.|Республика|авт\. округ)\s*$/i, "");
+    // Грубое склонение региона: «Воронежская обл.» → «Воронежской обл.» (подсказку можно править вручную).
+    const gen = r.replace(/(.+)ская обл\.$/, "$1ской обл.").replace(/(.+)цкая обл\.$/, "$1цкой обл.");
+    return [
+      `ТП ОВМ УМВД России по ${gen}`,
+      `ОВМ ОМВД России по ${gen}`,
+      `Отдел полиции № ___ ОМВД России по ${gen}`,
+      `ОВД «Центральный» г. ${short}`,
+      `УФМС России по ${gen}`,
+      ...base
+    ];
+  };
+  // Кем выдан документ абитуриента: ЗАГС (свидетельство о рождении) и паспортные варианты.
+  const gissIssuers = () => {
+    const c = (form.elements.addr_city.value || "").trim();
+    const r = (form.elements.addr_region.value || "").trim();
+    const out = [
+      "ЗАГС Московского района","ЗАГС Ленинского района","ЗАГС Центрального района","ЗАГС Октябрьского района","ЗАГС Советского района"
+    ];
+    if (c) out.unshift(`ЗАГС г. ${c}`, `ЗАГС ${c}`, `ОЗАГС г. ${c}`);
+    if (r) out.push(`ЗАГС по ${r}`);
+    out.push("ЗАГС по месту рождения", "ТП ОВМ УМВД России", "ОВМ ОМВД России");
+    return out;
+  };
+
+  const addrCityInput = form.elements.addr_city;
+  const addrIndexInput = form.elements.addr_index;
+  // Авто-индекс: только при выборе города из подсказок и если индекс ещё пустой.
+  const onCityPicked = city => {
+    const idx = CITY_INDEX[city];
+    if (idx && addrIndexInput && !addrIndexInput.value.trim()) {
+      addrIndexInput.value = idx;
+      addrIndexInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  };
+
   form.querySelectorAll("[data-suggest]").forEach(el => {
-    attachSuggest(el, el.dataset.suggest === "regions" ? RF_REGIONS : RF_CITIES);
+    const kind = el.dataset.suggest;
+    if (kind === "regions") attachSuggest(el, RF_REGIONS);
+    else if (kind === "cities") attachSuggest(el, RF_CITIES);
+    else if (kind === "cities-autoidx") attachSuggest(el, RF_CITIES, onCityPicked);
+    else if (kind === "signer-doc-types") attachSuggest(el, SIGNER_DOC_TYPES);
+    else if (kind === "ab-doc-types") attachSuggest(el, AB_DOC_TYPES);
+    else if (kind === "authorities") attachSuggest(el, AUTHORITIES);
+    else if (kind === "passport-issued") attachSuggest(el, passportIssuers);
+    else if (kind === "giss-issued") attachSuggest(el, gissIssuers);
   });
 
   /* ---------- Капча (защита от ботов) ---------- */
-  // Сервер выдаёт пример и подпись; если API недоступен (статический хостинг),
-  // пример проверяется локально в браузере.
   let captchaState = { a: 0, b: 0, sig: "", exp: 0, local: true };
   const captchaQuestion = document.getElementById("captcha-q");
   const loadCaptcha = async () => {
@@ -199,6 +601,7 @@
   };
   loadCaptcha();
 
+  /* ---------- Даты и номер договора ---------- */
   const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
   const ruDate = iso => {
     if (!iso) return "«___» __________ 20__ г.";
@@ -210,17 +613,15 @@
     const [y, m, d] = iso.split("-");
     return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y}`;
   };
-  // Номер договора: дата заполнения без разделителей + короткий случайный суффикс.
   const contractNo = iso => {
     const digits = (iso || new Date().toISOString().slice(0, 10)).replace(/-/g, "");
     const hex = Array.from(crypto.getRandomValues(new Uint8Array(3)), b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
     return `СТ-${digits}-${hex}`;
   };
-  // Дата через years лет от указанной даты (для срока согласия).
   const plusYears = (iso, years) => {
     if (!iso) return null;
     const [y, m, d] = iso.split("-").map(Number);
-    return shortDate(new Date(y + years, m - 1, d).toISOString().slice(0, 10));
+    return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y + years}`;
   };
 
   if (!form.elements.doc_date.value) {
@@ -285,9 +686,7 @@
 
   /* ---------- Тексты документов ---------- */
   const U = "____________________";
-  const customerLine = d => d.abiturient
-    ? `${d.signer.name}, дата рождения ${d.signer.birthRu}, документ: ${d.signer.doc}, адрес регистрации: ${d.signer.address}, телефон ${d.signer.phone}, e-mail ${d.signer.email}`
-    : `${d.signer.name}, дата рождения ${d.signer.birthRu}, документ: ${d.signer.doc}, адрес регистрации: ${d.signer.address}, телефон ${d.signer.phone}, e-mail ${d.signer.email}`;
+  const customerLine = d => `${d.signer.name}, дата рождения ${d.signer.birthRu}, документ: ${d.signer.doc}, адрес регистрации: ${d.signer.address}, телефон ${d.signer.phone}, e-mail ${d.signer.email}`;
   const abLine = d => `Фамилия, имя, отчество: ${d.abName} · Дата рождения: ${d.abBirth}`;
 
   const agreement = d => [
@@ -502,7 +901,6 @@
   const statusText = document.getElementById("doc-status");
   const filesBox = document.getElementById("doc-files");
 
-  // Подсветка невалидных полей: стиль .field-error (виден и на мобильных).
   const clearFieldError = e => {
     const t = e.target;
     if (t && t.classList && t.classList.contains("field-error")) t.classList.remove("field-error");
@@ -590,8 +988,7 @@
     const meta = {
       signer: d.signer, abiturient: d.abiturient, role: d.roleText,
       city: d.city, date: d.dateRu, services: d.services,
-      email: d.signer.email, traffic_source: (window.SinotekaAnalytics && window.SinotekaAnalytics.source()) || "",
-      signed_at: new Date().toISOString()
+      email: d.signer.email, signed_at: new Date().toISOString()
     };
     let delivered = false;
     const toBase64 = bytes => {
@@ -630,7 +1027,7 @@
     for (const f of files) {
       const blob = new Blob([f.bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
       const a = document.createElement("a");
-      a.className = "button";
+      a.className = "button jade";
       a.href = URL.createObjectURL(blob);
       a.download = f.name;
       a.textContent = "Скачать: " + f.kind;
@@ -643,7 +1040,7 @@
       const note = document.createElement("p");
       note.style.marginTop = "12px";
       const tg = document.createElement("a");
-      tg.className = "button jade";
+      tg.className = "button primary";
       tg.target = "_blank"; tg.rel = "noopener";
       tg.href = "https://t.me/EXPERTSINOTEKA?text=" + encodeURIComponent(`Здравствуйте! Я подписал(а) договор онлайн (${d.signer.name}, ${d.dateRu}). Отправляю подписанные документы в этом чате.`);
       tg.textContent = "Отправить копию в Telegram";
@@ -652,7 +1049,9 @@
     }
     statusBox.textContent = "";
     resultBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    window.SinotekaAnalytics && window.SinotekaAnalytics.reachGoal("contract_signed", { services: d.services.length });
     loadCaptcha();
   });
 })();
+</script>
+</body>
+</html>
