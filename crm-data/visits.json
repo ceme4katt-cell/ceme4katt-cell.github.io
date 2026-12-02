@@ -1,0 +1,653 @@
+[
+  {
+    "at": "2026-11-27T15:54:27.037Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/privacy/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T15:54:27.600Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T15:54:34.779Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T15:54:54.479Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T15:54:58.093Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-27T15:55:06.184Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T15:57:17.796Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-27T16:21:03.716Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:21:44.970Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/services/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:22:02.200Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:22:28.298Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:23:07.159Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T16:23:19.597Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/article/bakalavriat-v-kitae-dlya-rossiyan/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T16:23:28.276Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/article/bakalavriat-v-kitae-dlya-rossiyan/"
+  },
+  {
+    "at": "2026-11-27T16:23:40.227Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/programmy/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T16:23:50.669Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/programmy/"
+  },
+  {
+    "at": "2026-11-27T16:26:20.421Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T16:33:53.318Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:43:11.100Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:43:33.691Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:47:09.314Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:47:11.402Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:47:39.128Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T16:48:03.335Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T16:48:06.701Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-27T16:48:18.086Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/programmy/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T16:48:22.567Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/encyclopedia/",
+    "referrer": "http://127.0.0.1:4190/programmy/"
+  },
+  {
+    "at": "2026-11-27T16:48:23.333Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/tools/",
+    "referrer": "http://127.0.0.1:4190/encyclopedia/"
+  },
+  {
+    "at": "2026-11-27T16:48:29.067Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/encyclopedia/",
+    "referrer": "http://127.0.0.1:4190/tools/"
+  },
+  {
+    "at": "2026-11-27T16:48:34.837Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:48:39.136Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:48:39.938Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:48:40.676Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:51:01.262Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:51:17.720Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:52:48.231Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:52:53.159Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:53:00.380Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T16:53:02.002Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T16:53:15.593Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T16:53:20.155Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T16:53:32.666Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T16:53:51.404Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T16:54:04.309Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:55:04.187Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T16:55:10.541Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T18:47:29.995Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T18:59:41.523Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:03:59.914Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:04:02.375Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:04:05.601Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T19:06:46.340Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/programmy/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T19:06:50.215Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/programmy/"
+  },
+  {
+    "at": "2026-11-27T19:10:10.325Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T19:22:57.448Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-27T19:25:00.482Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:29:26.750Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:29:30.375Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:30:43.404Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-27T19:31:14.004Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-27T19:33:50.198Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:36:02.848Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:38:21.390Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:38:44.976Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/programmy/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:41:11.508Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:41:13.515Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:41:41.191Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-27T19:50:06.912Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-27T19:50:09.846Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T09:36:45.379Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T09:44:41.895Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T10:03:15.683Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T10:03:18.702Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T10:03:25.886Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-28T10:03:39.394Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-28T10:03:42.068Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/programmy/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-28T10:03:44.388Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/programmy/"
+  },
+  {
+    "at": "2026-11-28T10:04:10.154Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-28T10:04:20.548Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/contract/"
+  },
+  {
+    "at": "2026-11-28T10:07:13.791Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T10:19:07.279Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T10:19:09.844Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-11-28T10:19:24.805Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/programmy/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-28T10:19:30.382Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/",
+    "referrer": "http://127.0.0.1:4190/programmy/"
+  },
+  {
+    "at": "2026-11-28T10:19:33.917Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/university-guide/",
+    "referrer": "http://127.0.0.1:4190/"
+  },
+  {
+    "at": "2026-11-28T10:19:36.698Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/university-guide/"
+  },
+  {
+    "at": "2026-11-28T10:19:42.417Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/tools/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-11-28T10:19:44.290Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/encyclopedia/",
+    "referrer": "http://127.0.0.1:4190/tools/"
+  },
+  {
+    "at": "2026-11-28T10:19:48.578Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/programmy/",
+    "referrer": "http://127.0.0.1:4190/encyclopedia/"
+  },
+  {
+    "at": "2026-11-28T10:19:52.362Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": "http://127.0.0.1:4190/programmy/"
+  },
+  {
+    "at": "2026-11-28T10:19:53.363Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contract/",
+    "referrer": "http://127.0.0.1:4190/contacts/"
+  },
+  {
+    "at": "2026-12-02T12:24:55.857Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  },
+  {
+    "at": "2026-12-02T12:39:36.646Z",
+    "type": "direct",
+    "name": "прямой заход",
+    "page": "/contacts/",
+    "referrer": ""
+  }
+]

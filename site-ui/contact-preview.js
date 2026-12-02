@@ -51,7 +51,25 @@
         show("Заявка отправлена. Мы свяжемся с вами в ближайшее время.", false);
         form.reset();
       } catch {
-        show("Не удалось отправить заявку автоматически. Напишите нам: info@sinoteka.ru или t.me/EXPERTSINOTEKA.", true);
+        // Серверной части нет (статический хостинг): сохраняем заявку в браузере —
+        // менеджер увидит её в CRM на устройстве, с которого заполняли форму.
+        try {
+          const lead = {
+            id: "L-" + Math.random().toString(36).slice(2, 12),
+            at: new Date().toISOString(),
+            name: fields.get("name") || "",
+            contact: fields.get("contact") || "",
+            message: fields.get("message") || "",
+            consent: true,
+            traffic_source: (window.SinotekaAnalytics && window.SinotekaAnalytics.source()) || "",
+            page: location.pathname,
+            local: true
+          };
+          const list = JSON.parse(localStorage.getItem("sinoteka-local-leads") || "[]");
+          list.push(lead);
+          localStorage.setItem("sinoteka-local-leads", JSON.stringify(list.slice(-200)));
+        } catch {}
+        show("Заявка сохранена на устройстве. Чтобы мы получили её сразу, продублируйте в Telegram: t.me/EXPERTSINOTEKA.", true);
       } finally {
         submit.disabled = false;
         submit.textContent = label;

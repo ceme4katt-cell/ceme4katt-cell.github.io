@@ -80,7 +80,22 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inject);
   else inject();
 
-  // Отправляем визит на CRM-сервер сайта (если его нет — тихо пропускаем).
+  // Отправляем визит на CRM-сервер сайта; если сервера нет (статический хостинг),
+  // копия сохраняется в localStorage и попадает в CRM на устройстве менеджера.
+  const VISIT_LOCAL_KEY = "sinoteka-local-visits";
+  const saveLocalVisit = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(VISIT_LOCAL_KEY) || "[]");
+      list.push({
+        at: new Date().toISOString(),
+        type: api.record.type || "direct",
+        name: api.record.name || "прямой заход",
+        page: location.pathname,
+        referrer: document.referrer || ""
+      });
+      localStorage.setItem(VISIT_LOCAL_KEY, JSON.stringify(list.slice(-500)));
+    } catch {}
+  };
   try {
     fetch("/api/visit", {
       method: "POST",
@@ -92,8 +107,8 @@
         referrer: document.referrer || ""
       }),
       keepalive: true
-    }).catch(() => {});
-  } catch {}
+    }).then(r => { if (!r.ok) saveLocalVisit(); }).catch(saveLocalVisit);
+  } catch { saveLocalVisit(); }
 
   // Уведомление об использовании cookie (ст. 9 152-ФЗ, Приказ Роскомнадзора № 178).
   // Не блокирует сайт: посетитель видит плашку и подтверждает ознакомление.

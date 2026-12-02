@@ -314,9 +314,16 @@ body.library-page {
 
 .contact-directory { position: relative; isolation: isolate; color: #fff8e7; background: #183630; }
 .contact-directory::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg,#102725f7,#112c29e8 29%,#102a2952 65%,#102b2b09),
     url("/site-ui/contact-moon-gate.webp") 68% center / cover;
+}
+/* Мобильные: плотное затемнение на всю высоту, чтобы картинка не перекрывала контакты. */
+@media (max-width: 720px) {
+  .contact-directory::before {
+    background: linear-gradient(180deg,#102725f8,#112c29ef 38%,#102a29e4 72%,#102b2bd2),
+      url("/site-ui/contact-moon-gate.webp") 68% center / cover;
+  }
 }
 .library-page[data-surface="contact"] .contact-directory .page-hero {
   background: transparent; min-height: min(75svh, 830px); display: grid; align-items: center;

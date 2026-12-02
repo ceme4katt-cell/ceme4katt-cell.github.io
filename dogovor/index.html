@@ -1014,6 +1014,25 @@ input[readonly]{background:#f1f3e8;color:#46604f;cursor:default}
       delivered = response.ok;
     } catch { delivered = false; }
 
+    // Серверной части нет (статический хостинг): копия уходит в localStorage —
+    // менеджер увидит подписанный договор в CRM на устройстве, с которого подписывали.
+    try {
+      const list = JSON.parse(localStorage.getItem("sinoteka-local-contracts") || "[]");
+      list.push({
+        at: new Date().toISOString(),
+        contract: d.contractNo,
+        role: d.roleText,
+        city: d.city,
+        date: d.dateRu,
+        services: d.services,
+        traffic_source: meta.traffic_source || "",
+        signer: d.signer,
+        abiturient: d.abiturient,
+        local: true
+      });
+      localStorage.setItem("sinoteka-local-contracts", JSON.stringify(list.slice(-100)));
+    } catch {}
+
     // Один общий файл со всеми документами: мобильные браузеры блокируют
     // несколько автоматических скачиваний — отдельные файлы доступны кнопками ниже.
     download(`Dogovor-Zakaz-Soglasie-${slug}-${stamp}.docx`, buildDocx([
